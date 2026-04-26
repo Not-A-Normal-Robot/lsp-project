@@ -45,7 +45,17 @@ Route::middleware(AuthMiddleware::class)->group(function () {
         });
 
         Route::get('/{id}/print', function ($id) {
-            return 'todo';
+            $transaction = Transaction::where([
+                'id' => $id,
+                'user_id' => Auth::id(),
+            ])->first();
+
+            if ($transaction == null) {
+                abort(404);
+            }
+
+            return view('transactions.print')
+                ->with('transaction', $transaction);
         });
     });
 });
