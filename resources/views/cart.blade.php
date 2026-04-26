@@ -3,7 +3,8 @@
 use App\Models\Cart;
 use Illuminate\Support\Facades\Auth;
 
-const TAX_FRACTION = 0.1;
+$taxFraction = config('app.tax_frac');
+$taxPercent = 100 * $taxFraction;
 
 $uid = Auth::id();
 $cartItems = Cart::where([
@@ -11,7 +12,7 @@ $cartItems = Cart::where([
 ])->get();
 $empty = $cartItems->isEmpty();
 $subtotal = $cartItems->sum(fn($cartItem) => $cartItem->qty * $cartItem->item()->get()->first()->price);
-$tax = ceil(TAX_FRACTION * $subtotal);
+$tax = ceil($taxFraction * $subtotal);
 $total = $subtotal + $tax;
 
 ?>
@@ -121,7 +122,7 @@ $total = $subtotal + $tax;
                         </div>
 
                         <div class="flex justify-between">
-                            <span>Tax (10%)</span>
+                            <span>Tax ({{ $taxPercent }}%)</span>
                             <span>{{ $tax }} IDR</span>
                         </div>
                     </div>
@@ -133,9 +134,12 @@ $total = $subtotal + $tax;
                         <span>{{ $total }} IDR</span>
                     </div>
 
-                    <button class="mt-6 w-full bg-green-700 text-white py-3 rounded-lg {{ $cartItems->isEmpty() ? 'cursor-not-allowed' : 'cursor-pointer' }}" {{ $cartItems->isEmpty() ? 'disabled' : '' }}>
-                        Checkout
-                    </button>
+                    <form action="/api/checkout" method="post">
+                        @csrf
+                        <button class="mt-6 w-full bg-green-700 text-white py-3 rounded-lg {{ $cartItems->isEmpty() ? 'cursor-not-allowed' : 'cursor-pointer' }}" {{ $cartItems->isEmpty() ? 'disabled' : '' }}>
+                            Checkout
+                        </button>
+                    </form>
                 </div>
             </section>
 

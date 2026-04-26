@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartMasterController;
 use App\Http\Controllers\CategoryMasterController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ItemMasterController;
 use App\Http\Controllers\TransactionMasterController;
 use App\Http\Middleware\AuthMiddleware;
@@ -24,4 +25,6 @@ Route::middleware(['web', AuthMiddleware::class])->group(function () {
     });
 
     Route::apiResource('cart', SelfCartController::class);
+
+    Route::post('checkout', [CheckoutController::class, 'checkOut']);
 });
