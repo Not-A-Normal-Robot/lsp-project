@@ -118,9 +118,9 @@
 
             // ================= API =================
             const API = {
-                transactions: '/api/transaction',
-                items: '/api/item',
-                categories: '/api/category',
+                transactions: '/api/master/transaction',
+                items: '/api/master/item',
+                categories: '/api/master/category',
             };
 
             // ================= STATE =================

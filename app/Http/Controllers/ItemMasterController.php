@@ -7,7 +7,7 @@ use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
-class ItemController extends Controller
+class ItemMasterController extends Controller
 {
     /**
      * Display a listing of the resource.

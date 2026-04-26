@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
-class TransactionController extends Controller
+class TransactionMasterController extends Controller
 {
     /**
      * Display a listing of the resource.

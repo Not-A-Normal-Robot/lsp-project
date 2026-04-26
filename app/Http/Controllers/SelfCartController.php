@@ -6,14 +6,18 @@ use App\Models\Cart;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class CartController extends Controller
+class SelfCartController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        return response()->json(Cart::all());
+        $data = Cart::where([
+            'user_id' => Auth::id(),
+        ])->orderByDesc('created_at');
+
+        return response()->json();
     }
 
     /**
@@ -32,7 +36,13 @@ class CartController extends Controller
             'qty' => $validated['qty'] ?? 1,
         ]);
 
-        return response()->json($cart, 201);
+        if ($request->expectsJson()) {
+            return response()->json($cart, 201);
+        } else {
+            return back()->with([
+                'status' => 'Successfully added item to cart',
+            ]);
+        }
     }
 
     /**
@@ -40,7 +50,15 @@ class CartController extends Controller
      */
     public function show(Cart $cart)
     {
+        if (Auth::id() == null) {
+            abort(401);
+        }
+        
+        if ($cart->user_id != Auth::id()) {
+            abort(404);
+        }
         $cart->load('item');
+
         return response()->json($cart);
     }
 
@@ -49,6 +67,14 @@ class CartController extends Controller
      */
     public function update(Request $request, Cart $cart)
     {
+        if (Auth::id() == null) {
+            abort(401);
+        }
+        
+        if ($cart->user_id != Auth::id()) {
+            abort(404);
+        }
+
         $validated = $request->validate([
             'qty' => ['required', 'number', 'min:0'],
         ]);
@@ -59,7 +85,11 @@ class CartController extends Controller
 
         $cart->update($validated['qty']);
 
-        return response()->json($cart);
+        if ($request->expectsJson()) {
+            return response()->json($cart);
+        } else {
+            return back()->with(['status' => 'Successfully updated cart item!']);
+        }
     }
 
     /**
@@ -67,6 +97,14 @@ class CartController extends Controller
      */
     public function destroy(Cart $cart)
     {
+        if (Auth::id() == null) {
+            abort(401);
+        }
+        
+        if ($cart->user_id != Auth::id()) {
+            abort(404);
+        }
+
         $cart->delete();
 
         return response()->json(['message' => 'Cart deleted successfully']);
