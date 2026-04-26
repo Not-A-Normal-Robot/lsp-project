@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\AuthMiddleware;
 use App\Http\Middleware\UnauthMiddleware;
+use App\Models\Cart;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\Transaction;
@@ -20,6 +21,9 @@ Route::middleware(AuthMiddleware::class)->group(function () {
     Route::get('/products', function () {
         return view('products')
             ->with('items', Item::all());
+    });
+    Route::get('/cart', function () {
+        return view('cart');
     });
 });
 

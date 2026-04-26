@@ -107,6 +107,7 @@ class SelfCartController extends Controller
 
         $cart->delete();
 
-        return response()->json(['message' => 'Cart deleted successfully']);
+        // return response()->json(['message' => 'Cart deleted successfully']);
+        return back()->with(['status' => 'Successfully deleted cart item!']);
     }
 }
