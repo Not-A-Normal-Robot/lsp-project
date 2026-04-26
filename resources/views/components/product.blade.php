@@ -35,22 +35,26 @@ $cartEntry = Cart::where([
         @endif
     </div>
     @if ($cartEntry != null)
-    <div class="flex self-stretch justify-between items-center">
-        <form action="/api/cart/{{ $cartEntry->id }}" method="POST">
-            <input type="hidden" name="_method" value="PATCH">
-            @csrf
-            <label for="qty-{{ $item->id }}">Qty:</label>
-            <input class="w-16 border rounded-lg px-2 py-1" type="number" name="qty" id="qty-{{ $item->id }}" value="{{ $cartEntry->qty }}">
-        </form>
-        <form action="/api/cart/{{ $cartEntry->id }}" method="post">
-            <input type="hidden" name="_method" value="DELETE">
-            @csrf
-            <button type="submit" class="rounded-lg p-2 bg-red-700 cursor-pointer">
+    <form action="/api/cart/{{ $cartEntry->id }}" method="POST" id="delete-product-{{ $cartEntry->id }}" hidden>
+        <input type="hidden" name="_method" value="DELETE">
+        @csrf
+    </form>
+
+    <form action="/api/cart/{{ $cartEntry->id }}" method="POST" class="flex flex-col self-stretch gap-2">
+        <div class="flex self-stretch justify-between items-center gap-2">
+            <div>
+                <input type="hidden" name="_method" value="PATCH">
+                @csrf
+                <label for="qty-{{ $item->id }}">Qty:</label>
+                <input class="w-16 border rounded-lg px-2 py-1" type="number" name="qty" id="qty-{{ $item->id }}" value="{{ $cartEntry->qty }}">
+            </div>
+            <button type="submit" class="rounded-lg p-2 bg-red-700 cursor-pointer" form="delete-product-{{ $cartEntry->id }}">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 16 16" title="Delete" aria-label="Delete">
-                    <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
+                    <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0" />
                 </svg>
             </button>
-        </form>
-    </div>
+        </div>
+        <button class="flex flex-col grow rounded-lg p-2 bg-green-700 text-white cursor-pointer" type="submit">Save</button>
+    </form>
     @endif
 </div>

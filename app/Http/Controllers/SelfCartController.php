@@ -53,7 +53,7 @@ class SelfCartController extends Controller
         if (Auth::id() == null) {
             abort(401);
         }
-        
+
         if ($cart->user_id != Auth::id()) {
             abort(404);
         }
@@ -70,20 +70,20 @@ class SelfCartController extends Controller
         if (Auth::id() == null) {
             abort(401);
         }
-        
+
         if ($cart->user_id != Auth::id()) {
             abort(404);
         }
 
         $validated = $request->validate([
-            'qty' => ['required', 'number', 'min:0'],
+            'qty' => ['required', 'int', 'min:0'],
         ]);
 
         if ($validated['qty'] == 0) {
             return $this->destroy($cart);
         }
 
-        $cart->update($validated['qty']);
+        $cart->update(['qty' => $validated['qty']]);
 
         if ($request->expectsJson()) {
             return response()->json($cart);
@@ -100,7 +100,7 @@ class SelfCartController extends Controller
         if (Auth::id() == null) {
             abort(401);
         }
-        
+
         if ($cart->user_id != Auth::id()) {
             abort(404);
         }

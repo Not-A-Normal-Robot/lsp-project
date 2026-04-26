@@ -51,7 +51,7 @@ class CartMasterController extends Controller
     public function update(Request $request, Cart $cart)
     {
         $validated = $request->validate([
-            'qty' => ['required', 'number', 'min:0'],
+            'qty' => ['required', 'int', 'min:0'],
         ]);
 
         if ($validated['qty'] == 0) {
