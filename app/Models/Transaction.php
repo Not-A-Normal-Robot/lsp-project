@@ -15,9 +15,9 @@ class Transaction extends Model
     /** @use HasFactory<\Database\Factories\TransactionFactory> */
     use HasFactory;
 
-    public function transactionDetails(): BelongsTo
+    public function transactionDetails(): HasMany
     {
-        return $this->belongsTo(TransactionDetail::class);
+        return $this->hasMany(TransactionDetail::class);
     }
 
     public function user(): BelongsTo

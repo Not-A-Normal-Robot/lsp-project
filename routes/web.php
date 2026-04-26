@@ -2,10 +2,10 @@
 
 use App\Http\Middleware\AuthMiddleware;
 use App\Http\Middleware\UnauthMiddleware;
-use App\Models\Cart;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\Transaction;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(AuthMiddleware::class)->group(function () {
@@ -24,6 +24,29 @@ Route::middleware(AuthMiddleware::class)->group(function () {
     });
     Route::get('/cart', function () {
         return view('cart');
+    });
+    Route::prefix('/transactions')->group(function () {
+        Route::get('/', function () {
+            return view('transactions.home');
+        });
+
+        Route::get('/{id}', function ($id) {
+            $transaction = Transaction::where([
+                'id' => $id,
+                'user_id' => Auth::id(),
+            ])->first();
+
+            if ($transaction == null) {
+                abort(404);
+            }
+
+            return view('transactions.entry')
+                ->with('transaction', $transaction);
+        });
+
+        Route::get('/{id}/print', function ($id) {
+            return 'todo';
+        });
     });
 });
 

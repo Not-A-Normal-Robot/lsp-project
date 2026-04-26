@@ -20,11 +20,11 @@ class CheckoutController extends Controller
             'user_id' => $uid
         ])->get();
 
-        $subtotal = $cartItems->sum(fn($ci) => $ci->qty * $ci->item()->first()->price);
+        $subtotal = $cartItems->sum(fn($ci) => $ci->qty * $ci->item->price);
         $tax = ceil($taxFraction * $subtotal);
         $total = $subtotal + $tax;
 
-        DB::transaction(function () use ($uid, $subtotal, $total, $cartItems) {
+        $tid = DB::transaction(function () use ($uid, $subtotal, $total, $cartItems) {
             $transaction = Transaction::create([
                 'user_id' => $uid,
                 'date' => now(),
@@ -33,7 +33,7 @@ class CheckoutController extends Controller
             ]);
 
             $cartItems->each(function (Cart $ci) use ($transaction) {
-                $item = $ci->item()->first();
+                $item = $ci->item;
 
                 return TransactionDetail::create([
                     'transaction_id' => $transaction->id,
@@ -44,8 +44,10 @@ class CheckoutController extends Controller
             });
 
             $cartItems->each(fn($ci) => Cart::destroy($ci->id));
+
+            return $transaction->id;
         });
 
-        return redirect('/history')->with('status', 'Checkout successful!');
+        return redirect("/transactions/$tid")->with('status', 'Checkout successful!');
     }
 }

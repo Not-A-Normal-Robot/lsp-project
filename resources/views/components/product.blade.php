@@ -14,7 +14,7 @@ $cartEntry = Cart::where([
     <div class="flex items-center justify-between w-full">
         <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide">{{ $item->name }}</h3>
     </div>
-    <p class="text-xs text-gray-400">{{ $item->category()->get()->first()->name }}</p>
+    <p class="text-xs text-gray-400">{{ $item->category->name }}</p>
     <div class="flex self-stretch justify-between items-center my-4">
         <div class="flex flex-col">
             <span class="text-green-700">{{ $item->price }} IDR</span>

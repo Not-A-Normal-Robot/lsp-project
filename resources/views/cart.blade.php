@@ -11,7 +11,7 @@ $cartItems = Cart::where([
     'user_id' => $uid,
 ])->get();
 $empty = $cartItems->isEmpty();
-$subtotal = $cartItems->sum(fn($cartItem) => $cartItem->qty * $cartItem->item()->get()->first()->price);
+$subtotal = $cartItems->sum(fn($cartItem) => $cartItem->qty * $cartItem->item->price);
 $tax = ceil($taxFraction * $subtotal);
 $total = $subtotal + $tax;
 
@@ -65,14 +65,14 @@ $total = $subtotal + $tax;
                         <tbody class="divide-y divide-gray-100 bg-white">
                             @if ($cartItems->isEmpty())
                             <tr>
-                                <td colspan="4" class="px-4 py-10 text-center text-gray-500 italic">
+                                <td colspan="99" class="px-4 py-10 text-center text-gray-500 italic">
                                     Your cart is empty
                                 </td>
                             </tr>
                             @else
                             @foreach ($cartItems as $cartItem)
                             <?php
-                            $item = $cartItem->item()->get()->first();
+                            $item = $cartItem->item;
                             ?>
                             <tr class="hover:bg-gray-50 transition">
                                 <td class="px-4 py-3 font-medium text-gray-900">
